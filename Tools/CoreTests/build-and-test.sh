@@ -58,6 +58,15 @@ mkdir -p "$OUT_DIR"
 
 mapfile -t REF_ARGS < <(ls "$REF_DIR"/*.dll | sed 's/^/-reference:/')
 
+# Structural check first. The flat compile below globs every .cs under Core into
+# a single DLL, so it cannot detect an .asmdef that is misplaced, duplicated in a
+# folder, or missing a reference its code actually uses. verify_assemblies.py
+# compiles each assembly in isolation against only its declared references and
+# catches exactly those cases. Set SKIP_ASMDEF_VERIFY=1 to bypass.
+if [ "${SKIP_ASMDEF_VERIFY:-0}" != "1" ]; then
+  python3 "$SCRIPT_DIR/verify_assemblies.py"
+fi
+
 mapfile -t CORE_SOURCES < <(find "$CORE_SRC" -name '*.cs' | sort)
 if [ "${#CORE_SOURCES[@]}" -eq 0 ]; then
   echo "No source files found under $CORE_SRC" >&2
