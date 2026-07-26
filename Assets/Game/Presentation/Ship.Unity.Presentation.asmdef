@@ -1,0 +1,20 @@
+{
+  "name": "Ship.Unity.Presentation",
+  "rootNamespace": "Ship.Unity.Presentation",
+  "references": [
+    "Ship.Domain",
+    "Ship.Geography",
+    "Ship.Navigation",
+    "Ship.Simulation",
+    "Ship.Persistence"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

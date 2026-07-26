@@ -1,0 +1,26 @@
+{
+  "name": "Ship.Tests.PlayMode",
+  "rootNamespace": "Ship.Tests.PlayMode",
+  "references": [
+    "UnityEngine.TestRunner",
+    "UnityEditor.TestRunner",
+    "Ship.Domain",
+    "Ship.Geography",
+    "Ship.Navigation",
+    "Ship.Simulation",
+    "Ship.Persistence"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll"
+  ],
+  "autoReferenced": true,
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
