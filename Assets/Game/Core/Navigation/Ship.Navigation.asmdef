@@ -1,0 +1,17 @@
+{
+  "name": "Ship.Navigation",
+  "rootNamespace": "Ship.Navigation",
+  "references": [
+    "Ship.Domain",
+    "Ship.Geography"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": true
+}

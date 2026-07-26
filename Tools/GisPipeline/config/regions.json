@@ -1,0 +1,80 @@
+{
+  "_comment": "Region + source-dataset configuration for the offline GIS pipeline. JSON is used instead of TOML because the locked Python 3.10 venv (/tmp/claude-1001/venv2) has no tomllib/tomli/toml package and the pipeline must not require extra installs. See Tools/GisPipeline/README.md.",
+  "schemaVersion": 1,
+
+  "targetCrs": {
+    "epsg": 2154,
+    "name": "RGF93 / Lambert-93",
+    "horizontalDatum": "RGF93",
+    "units": "metre",
+    "justification": "Single conformal projected CRS covering all of mainland France (both Lorient and Brest) with sub-0.1% local scale distortion; the IGN/SHOM-recommended legal reference CRS for French metropolitan geodata, so it composes cleanly with French official sources (data.geopf.fr, SHOM) if added later. See Docs/Decisions/ADR-0002."
+  },
+
+  "datasets": {
+    "EMODNET-DTM22": {
+      "title": "EMODnet Digital Bathymetry (DTM 2022)",
+      "provider": "EMODnet Bathymetry Consortium",
+      "publicationDate": "2022-01-31",
+      "protocol": "WCS",
+      "wcsVersion": "2.0.1",
+      "wcsBaseUrl": "https://ows.emodnet-bathymetry.eu/wcs",
+      "coverageId": "emodnet__mean_2022",
+      "nativeResolutionDeg": 0.0010416666666666667,
+      "nativeResolutionApproxM": 115,
+      "nativeHorizontalCrs": "EPSG:4326",
+      "valueMeaning": "Signed elevation: positive = land elevation above sea level, negative = water depth below sea level, in one combined composite grid.",
+      "verticalDatumWater": "LAT",
+      "verticalDatumWaterSource": "Metadata record: 'water depth (referring to the Lowest Astronomical Tide Datum - LAT)'.",
+      "verticalDatumLand": "UNSPECIFIED_SOURCE_MOSAIC",
+      "verticalDatumLandNote": "EMODnet DTM land elevation is composited from multiple external topography sources whose vertical datum is not stated in the coverage metadata reachable by this pipeline. Treat land elevation accuracy/datum as UNVERIFIED until cross-checked against a documented land DEM. This is the PLAN.md section 11 risk #2 case: do not assume, record the gap.",
+      "licence": "CC-BY 4.0 International",
+      "licenceCodeListValue": "Creative Commons Attribution 4.0 International",
+      "usageRestrictions": ["DO NOT USE FOR NAVIGATION"],
+      "attributionText": "EMODnet Bathymetry Consortium (2022): EMODnet Digital Bathymetry (DTM 2022). https://sextant.ifremer.fr/record/ff3aff8a-cff1-44a3-a2c8-1910bf109f85",
+      "metadataRecordUrl": "https://sextant.ifremer.fr/record/ff3aff8a-cff1-44a3-a2c8-1910bf109f85",
+      "uncertaintyClass": 2,
+      "uncertaintyClassMeaning": "medium: native composite grid ~115 m, bilinearly resampled to the 8 m tile grid. Not survey-grade at 8 m; suitable for a vertical-slice prototype, not for navigation or engineering claims."
+    }
+  },
+
+  "regions": [
+    {
+      "id": "lorient",
+      "name": "Lorient — Blavet/Scorff estuary, Rade de Lorient",
+      "role": "primary",
+      "anchor": { "lat": 47.72, "lon": -3.37 },
+      "tideDatum": "SHOM_ZH_ASSUMED_LAT_COMPATIBLE",
+      "tideDatumNote": "French chart datum (Zero Hydrographique) is defined close to Lowest Astronomical Tide, matching the EMODnet water vertical reference, but this pipeline has not cross-validated against SHOM harmonic/tide-gauge data. Treat as an unverified working assumption pending ADR-0002 'Open' item closure.",
+      "tiles": {
+        "lod": 0,
+        "spacingM": 8.0,
+        "coreCells": 256,
+        "apronCells": 1,
+        "tilesX": 4,
+        "tilesY": 4
+      },
+      "fetchMarginDeg": 0.02,
+      "datasetVersion": "emodnet-dtm2022-r1",
+      "sourceDatasetId": "EMODNET-DTM22"
+    },
+    {
+      "id": "brest",
+      "name": "Brest — Rade de Brest / le Goulet",
+      "role": "secondary",
+      "anchor": { "lat": 48.36, "lon": -4.52 },
+      "tideDatum": "SHOM_ZH_ASSUMED_LAT_COMPATIBLE",
+      "tideDatumNote": "See lorient.tideDatumNote; same unverified working assumption applies.",
+      "tiles": {
+        "lod": 0,
+        "spacingM": 8.0,
+        "coreCells": 256,
+        "apronCells": 1,
+        "tilesX": 2,
+        "tilesY": 2
+      },
+      "fetchMarginDeg": 0.02,
+      "datasetVersion": "emodnet-dtm2022-r1",
+      "sourceDatasetId": "EMODNET-DTM22"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Ship.Unity.Runtime",
+  "rootNamespace": "Ship.Unity.Runtime",
+  "references": [
+    "Ship.Domain",
+    "Ship.Geography",
+    "Ship.Navigation",
+    "Ship.Simulation",
+    "Ship.Persistence",
+    "Ship.Unity.Content",
+    "Ship.Unity.Presentation",
+    "Ship.Unity.UI",
+    "Ship.Unity.Platform"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

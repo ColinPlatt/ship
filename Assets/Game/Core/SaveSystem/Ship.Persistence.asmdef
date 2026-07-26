@@ -1,0 +1,19 @@
+{
+  "name": "Ship.Persistence",
+  "rootNamespace": "Ship.Persistence",
+  "references": [
+    "Ship.Domain",
+    "Ship.Geography",
+    "Ship.Navigation",
+    "Ship.Simulation"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": true
+}

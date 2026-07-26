@@ -1,0 +1,19 @@
+{
+  "name": "Ship.Editor.Gis",
+  "rootNamespace": "Ship.Editor.Gis",
+  "references": [
+    "Ship.Domain",
+    "Ship.Geography"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

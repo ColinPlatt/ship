@@ -1,0 +1,56 @@
+# Unity
+Library/
+Temp/
+Obj/
+Build/
+Builds/
+Logs/
+UserSettings/
+MemoryCaptures/
+Recordings/
+
+# Visual Studio / Rider
+# Unity regenerates these from the .asmdef files; never commit them.
+*.csproj
+*.sln
+*.user
+.vs/
+.idea/
+
+# .NET build output
+# NB: the Unity block above has `Obj/` (capitalised). Git patterns are
+# case-sensitive on Linux, so these lowercase entries are required to catch
+# `dotnet` / Roslyn output such as Tools/CoreTests/obj/.
+bin/
+obj/
+
+# Builds
+*.apk
+*.aab
+
+# Crashlytics
+crashlytics-build.properties
+
+# Python and Tools
+Tools/**/.venv/
+__pycache__/
+*.pyc
+
+# Generated GIS tiles and the raw WCS response cache. Both are re-derivable by
+# re-running the pipeline; the cache is only a network-fetch shortcut.
+Tools/GisPipeline/out/
+
+# Claude Code
+# .claude/agents/ and .claude/settings.json are shared project config and are
+# intentionally tracked. Only per-user and scratch state is ignored.
+.claude/settings.local.json
+.claude/.cc-writes/
+
+# Local caches
+.npm-cache/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+*~
