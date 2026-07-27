@@ -173,7 +173,7 @@ def compile_all(assemblies: dict[str, dict], order: list[str], dotnet: Path,
         dep_refs = [f"-reference:{out_dir / (r + '.dll')}" for r in info["references"]]
         cmd = [
             str(dotnet), "exec", str(csc), "-nologo", "-noconfig", "-deterministic",
-            "-langversion:12", "-nullable:enable", "-target:library",
+            "-langversion:10", "-nullable:enable", "-target:library",
             f"-out:{out_dir / (name + '.dll')}",
             *bcl_refs, *dep_refs, *[str(s) for s in sources],
         ]

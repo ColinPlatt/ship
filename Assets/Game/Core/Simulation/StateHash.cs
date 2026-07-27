@@ -41,8 +41,31 @@ namespace Ship.Simulation
                 writer.Write(state.Terrain.ComputeFingerprint());
             }
 
-            byte[] hashBytes = SHA256.HashData(stream.ToArray());
-            return System.Convert.ToHexString(hashBytes);
+            // SHA256.HashData and Convert.ToHexString are .NET 5+ and absent from the
+            // netstandard2.1 profile Unity compiles against (see ADR-0003). The instance
+            // API and the manual hex loop below are available everywhere and produce
+            // byte-for-byte identical output.
+            using (var sha = SHA256.Create())
+            {
+                byte[] hashBytes = sha.ComputeHash(stream.ToArray());
+                return ToUpperHex(hashBytes);
+            }
+        }
+
+        /// <summary>
+        /// Uppercase hex, matching <c>Convert.ToHexString</c> exactly so hashes remain
+        /// comparable with any recorded before this code was made Unity-compatible.
+        /// </summary>
+        private static string ToUpperHex(byte[] bytes)
+        {
+            const string Digits = "0123456789ABCDEF";
+            var chars = new char[bytes.Length * 2];
+            for (var i = 0; i < bytes.Length; i++)
+            {
+                chars[i * 2] = Digits[bytes[i] >> 4];
+                chars[(i * 2) + 1] = Digits[bytes[i] & 0xF];
+            }
+            return new string(chars);
         }
     }
 }

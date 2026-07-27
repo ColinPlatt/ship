@@ -125,15 +125,15 @@ namespace Ship.Navigation
             gScore[startIndex] = 0;
 
             // Priority is (f, h, index): total ordering, so pops are fully determined.
-            var open = new PriorityQueue<NavCell, (int F, int H, int Index)>();
+            var open = new OpenSet(NavigationGrid.Size);
             var startH = OctileHeuristic(start, goal);
-            open.Enqueue(start, (startH, startH, startIndex));
+            open.Push(start, startH, startH, startIndex);
 
             var expanded = 0;
 
             while (open.Count > 0)
             {
-                var current = open.Dequeue();
+                var current = open.Pop();
                 var currentIndex = current.ToIndex();
 
                 if (closed[currentIndex]) continue;   // stale duplicate entry
@@ -185,7 +185,7 @@ namespace Ship.Navigation
                     gScore[neighbourIndex] = tentative;
                     cameFrom[neighbourIndex] = currentIndex;
                     var h = OctileHeuristic(neighbour, goal);
-                    open.Enqueue(neighbour, (tentative + h, h, neighbourIndex));
+                    open.Push(neighbour, tentative + h, h, neighbourIndex);
                 }
             }
 
@@ -203,6 +203,96 @@ namespace Ship.Navigation
             var min = Math.Min(dx, dy);
             var max = Math.Max(dx, dy);
             return (DiagonalCost * min) + (OrthogonalCost * (max - min));
+        }
+
+        /// <summary>
+        /// Binary min-heap over (f, h, cellIndex), used as A*'s open set.
+        /// </summary>
+        /// <remarks>
+        /// Replaces <c>System.Collections.Generic.PriorityQueue</c>, which is .NET 6+ and
+        /// absent from the netstandard2.1 profile Unity compiles against (see ADR-0003).
+        ///
+        /// Determinism is the reason this is hand-written rather than swapped for any
+        /// convenient substitute. The comparison is lexicographic on (f, h, index), and
+        /// cellIndex is unique per cell, so no two entries ever compare equal. That makes
+        /// the ordering *total*: sift-up and sift-down can never resolve a tie by
+        /// insertion accident, and the pop sequence is fully determined by the inputs.
+        /// A heap ordered only on f would be correct for path cost but would return
+        /// different corridors between runs.
+        /// </remarks>
+        private sealed class OpenSet
+        {
+            private struct Entry
+            {
+                public NavCell Cell;
+                public int F;
+                public int H;
+                public int Index;
+            }
+
+            private Entry[] _items;
+            private int _count;
+
+            public OpenSet(int initialCapacity)
+            {
+                _items = new Entry[initialCapacity < 4 ? 4 : initialCapacity];
+            }
+
+            public int Count => _count;
+
+            /// <summary>Strictly-ordered comparison; never returns 0 for distinct cells.</summary>
+            private static bool IsLess(in Entry a, in Entry b)
+            {
+                if (a.F != b.F) return a.F < b.F;
+                if (a.H != b.H) return a.H < b.H;
+                return a.Index < b.Index;
+            }
+
+            public void Push(NavCell cell, int f, int h, int index)
+            {
+                if (_count == _items.Length)
+                {
+                    var grown = new Entry[_items.Length * 2];
+                    System.Array.Copy(_items, grown, _count);
+                    _items = grown;
+                }
+
+                _items[_count] = new Entry { Cell = cell, F = f, H = h, Index = index };
+                var child = _count;
+                _count++;
+
+                while (child > 0)
+                {
+                    var parent = (child - 1) / 2;
+                    if (!IsLess(_items[child], _items[parent])) break;
+                    (_items[child], _items[parent]) = (_items[parent], _items[child]);
+                    child = parent;
+                }
+            }
+
+            public NavCell Pop()
+            {
+                var root = _items[0].Cell;
+                _count--;
+                _items[0] = _items[_count];
+                _items[_count] = default;
+
+                var parent = 0;
+                while (true)
+                {
+                    var left = (2 * parent) + 1;
+                    if (left >= _count) break;
+                    var right = left + 1;
+
+                    var smallest = left;
+                    if (right < _count && IsLess(_items[right], _items[left])) smallest = right;
+                    if (!IsLess(_items[smallest], _items[parent])) break;
+
+                    (_items[smallest], _items[parent]) = (_items[parent], _items[smallest]);
+                    parent = smallest;
+                }
+                return root;
+            }
         }
 
         private static NavigationPath Reconstruct(int[] cameFrom, NavCell goal, int cost, int expanded)

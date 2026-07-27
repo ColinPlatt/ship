@@ -74,7 +74,7 @@ if [ "${#CORE_SOURCES[@]}" -eq 0 ]; then
 fi
 
 echo "== Compiling Ship.Core (${#CORE_SOURCES[@]} files) =="
-dotnet exec "$CSC" -nologo -noconfig -deterministic -langversion:12 -nullable:enable \
+dotnet exec "$CSC" -nologo -noconfig -deterministic -langversion:10 -nullable:enable \
   -target:library -out:"$OUT_DIR/Ship.Core.dll" \
   "${REF_ARGS[@]}" "${CORE_SOURCES[@]}"
 
@@ -85,7 +85,7 @@ if [ "${#TEST_SOURCES[@]}" -eq 0 ]; then
 fi
 
 echo "== Compiling CoreTests (${#TEST_SOURCES[@]} files) =="
-dotnet exec "$CSC" -nologo -noconfig -deterministic -langversion:12 -nullable:enable \
+dotnet exec "$CSC" -nologo -noconfig -deterministic -langversion:10 -nullable:enable \
   -target:exe -out:"$OUT_DIR/CoreTests.dll" \
   -reference:"$OUT_DIR/Ship.Core.dll" \
   "${REF_ARGS[@]}" "${TEST_SOURCES[@]}"
