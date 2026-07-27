@@ -9,7 +9,8 @@
         "Ship.Navigation",
         "Ship.Simulation",
         "Ship.Persistence",
-        "Ship.Unity.Runtime"
+        "Ship.Unity.Runtime",
+        "Ship.Unity.Presentation"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

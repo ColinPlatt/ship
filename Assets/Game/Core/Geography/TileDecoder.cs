@@ -108,6 +108,34 @@ namespace Ship.Geography
             var col = coreX + ApronCells;
             return values[(row * layer.Cols) + col];
         }
+
+        /// <summary>
+        /// Signed elevation at a <em>stored</em> cell, where (0,0) is the first apron cell
+        /// rather than the first authoritative one.
+        /// </summary>
+        /// <remarks>
+        /// Exists so derived data can read across the apron. Computing a surface normal at
+        /// a core edge vertex needs the neighbour one cell outside the core; that sample is
+        /// exactly what the apron holds, and it is bit-identical to the adjacent tile's
+        /// value (PLAN.md section 4), so two tiles rendered side by side agree on the
+        /// normal at their shared edge instead of showing a lighting seam.
+        ///
+        /// Prefer <see cref="ElevationCmAt"/> for anything authoritative. Apron cells are
+        /// duplicates of a neighbour's data, not this tile's to own.
+        /// </remarks>
+        public short StoredElevationCmAt(int storedX, int storedY)
+        {
+            if (storedX < 0 || storedX >= StoredSize) throw new ArgumentOutOfRangeException(nameof(storedX));
+            if (storedY < 0 || storedY >= StoredSize) throw new ArgumentOutOfRangeException(nameof(storedY));
+
+            var layer = FindLayer(TileLayerType.ElevationCm)
+                        ?? throw new TileFormatException("Tile has no elevation layer.");
+            var values = layer.Int16Values
+                         ?? throw new TileFormatException(
+                             $"Elevation layer has dtype code {layer.DtypeCode}; expected int16.");
+
+            return values[(storedY * layer.Cols) + storedX];
+        }
     }
 
     public sealed class TileFormatException : Exception
