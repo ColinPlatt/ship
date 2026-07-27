@@ -1,6 +1,7 @@
 using System;
 using Ship.Domain;
 using Ship.Geography;
+using Ship.Navigation;
 using Ship.Simulation;
 using UnityEngine;
 
@@ -65,6 +66,56 @@ namespace Ship.Unity.Runtime
         /// <summary>The authoritative world. Null until <see cref="Boot"/> has run.</summary>
         public WorldState World { get; private set; }
 
+        /// <summary>
+        /// Tide in force for this session. Never null once booted.
+        /// </summary>
+        /// <remarks>
+        /// PLAN.md section 6 specifies discrete tidal windows as the first tide model,
+        /// with continuous prediction deferred until the basic depth and clearance
+        /// constraints are correct. This is that first model.
+        /// </remarks>
+        public DiscreteTideModel Tide { get; private set; }
+
+        /// <summary>
+        /// Water level at the current tick, in the tile's vertical datum. This is what
+        /// navigation checks depth against and what the water surface renders at, so
+        /// both agree by construction rather than by coincidence.
+        /// </summary>
+        public ElevationCm CurrentTideLevel
+        {
+            get
+            {
+                if (!IsBooted) throw new InvalidOperationException("SimulationHost has not been booted.");
+                return Tide.LevelAt(World.Clock.CurrentTick);
+            }
+        }
+
+        /// <summary>
+        /// Placeholder tidal cycle: a semidiurnal rise and fall roughly matching the
+        /// Brittany coast's scale, ~4 m range over a ~12.4 h period.
+        /// </summary>
+        /// <remarks>
+        /// <b>Not a prediction.</b> These are plausible numbers for making tide-dependent
+        /// behaviour visible and testable, not harmonic constituents for Lorient. ADR-0002
+        /// records that the tide datum's compatibility with the elevation data is an
+        /// unverified working assumption; until that is resolved, a real tide table would
+        /// imply an accuracy this project cannot currently claim.
+        /// </remarks>
+        public static DiscreteTideModel CreatePlaceholderTide()
+        {
+            // 12.4 h semidiurnal period at 20 ticks/s, split into four bands.
+            const long periodTicks = (long)(12.4 * 3600) * SimClock.TicksPerSecond;
+            var band = periodTicks / 4;
+
+            return new DiscreteTideModel(new[]
+            {
+                new TideBand(band, new ElevationCm(-200), IsTransitWindow: false),  // low water
+                new TideBand(band, new ElevationCm(0), IsTransitWindow: true),      // flood
+                new TideBand(band, new ElevationCm(200), IsTransitWindow: true),    // high water
+                new TideBand(band, new ElevationCm(0), IsTransitWindow: true),      // ebb
+            });
+        }
+
         /// <summary>True once a world exists and ticking is possible.</summary>
         public bool IsBooted => World != null;
 
@@ -81,9 +132,10 @@ namespace Ship.Unity.Runtime
         /// Install a world. Separate from <c>Awake</c> so tests and future save-loading can
         /// supply a specific world rather than always getting a freshly seeded one.
         /// </summary>
-        public void Boot(WorldState world)
+        public void Boot(WorldState world, DiscreteTideModel tide = null)
         {
             World = world ?? throw new ArgumentNullException(nameof(world));
+            Tide = tide ?? CreatePlaceholderTide();
             _residualSeconds = 0;
             TicksAdvanced = 0;
         }

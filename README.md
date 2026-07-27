@@ -5,6 +5,7 @@ Planning documents:
 - [`prompt.md`](prompt.md) — product vision and build brief
 - [`PLAN.md`](PLAN.md) — scoped architecture, prototype, milestones, budgets, risks, feature classification, and decision gates
 - [`Docs/Decisions/`](Docs/Decisions/) — architecture decision records
+- [`Docs/STATUS.md`](Docs/STATUS.md) — current state, known gaps, and how to run things
 
 ## Status
 
