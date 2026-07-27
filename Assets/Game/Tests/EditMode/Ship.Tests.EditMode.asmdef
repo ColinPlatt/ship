@@ -1,28 +1,31 @@
 {
-  "name": "Ship.Tests.EditMode",
-  "rootNamespace": "Ship.Tests.EditMode",
-  "references": [
-    "UnityEngine.TestRunner",
-    "UnityEditor.TestRunner",
-    "Ship.Domain",
-    "Ship.Geography",
-    "Ship.Navigation",
-    "Ship.Simulation",
-    "Ship.Persistence"
-  ],
-  "includePlatforms": [
-    "Editor"
-  ],
-  "excludePlatforms": [],
-  "allowUnsafeCode": false,
-  "overrideReferences": true,
-  "precompiledReferences": [
-    "nunit.framework.dll"
-  ],
-  "autoReferenced": true,
-  "defineConstraints": [
-    "UNITY_INCLUDE_TESTS"
-  ],
-  "versionDefines": [],
-  "noEngineReferences": false
+    "name": "Ship.Tests.EditMode",
+    "rootNamespace": "Ship.Tests.EditMode",
+    "references": [
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner",
+        "Ship.Domain",
+        "Ship.Geography",
+        "Ship.Navigation",
+        "Ship.Simulation",
+        "Ship.Persistence",
+        "Ship.Unity.Runtime",
+        "Ship.Unity.Presentation",
+        "Ship.Editor.Gis"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
 }

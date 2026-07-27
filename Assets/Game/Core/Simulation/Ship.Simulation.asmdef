@@ -3,8 +3,7 @@
   "rootNamespace": "Ship.Simulation",
   "references": [
     "Ship.Domain",
-    "Ship.Geography",
-    "Ship.Navigation"
+    "Ship.Geography"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],
