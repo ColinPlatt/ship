@@ -1,19 +1,22 @@
 {
-  "name": "Ship.Editor.Gis",
-  "rootNamespace": "Ship.Editor.Gis",
-  "references": [
-    "Ship.Domain",
-    "Ship.Geography"
-  ],
-  "includePlatforms": [
-    "Editor"
-  ],
-  "excludePlatforms": [],
-  "allowUnsafeCode": false,
-  "overrideReferences": false,
-  "precompiledReferences": [],
-  "autoReferenced": true,
-  "defineConstraints": [],
-  "versionDefines": [],
-  "noEngineReferences": false
+    "name": "Ship.Editor.Gis",
+    "rootNamespace": "Ship.Editor.Gis",
+    "references": [
+        "Ship.Domain",
+        "Ship.Geography",
+        "Ship.Unity.Presentation",
+        "Ship.Unity.Runtime",
+        "Ship.Simulation"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
 }

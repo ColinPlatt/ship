@@ -9,7 +9,9 @@
         "Ship.Navigation",
         "Ship.Simulation",
         "Ship.Persistence",
-        "Ship.Unity.Runtime"
+        "Ship.Unity.Runtime",
+        "Ship.Unity.Presentation",
+        "Ship.Editor.Gis"
     ],
     "includePlatforms": [
         "Editor"
